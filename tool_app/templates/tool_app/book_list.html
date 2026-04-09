@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Books</title>
+</head>
+<body>
+    <h1>Список книг</h1>
+    
+    {% if books %}
+        <ul>
+        {% for book in books %}
+            <li>
+                <a href="{% url 'tool_app:author_detail' book.author.pk %}">
+                    {{ book.name }}
+                </a>
+                - {{ book.author.name }}
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Книг пока нет.</p>
+    {% endif %}
+</body>
+</html>

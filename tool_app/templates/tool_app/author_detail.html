@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ author.name }} - Автор</title>
+</head>
+<body>
+    <h1>{{ author.name }}</h1>
+    
+    {% if author.bio %}
+        <p><strong>Биография:</strong> {{ author.bio }}</p>
+    {% endif %}
+    
+    <h2>Книги этого автора:</h2>
+    
+    {% if author.books.all %}
+        <ul>
+        {% for book in author.books.all %}
+            <li>{{ book.name }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>У этого автора пока нет книг.</p>
+    {% endif %}
+    
+    <p><a href="{% url 'tool_app:book_list' %}">Назад к списку книг</a></p>
+</body>
+</html>
